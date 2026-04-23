@@ -35,7 +35,7 @@ router.get('/', auth, async (req, res) => {
 });
 
 // Get single room
-router.get('/:roomId', auth, async (req, res) => {
+router.get('/:roomId',async (req, res) => {
   try {
     const room = await Room.findOne({ roomId: req.params.roomId });
     if (!room) return res.status(404).json({ error: 'Room not found' });
